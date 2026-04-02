@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Predictor</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <!-- Apple-style Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Apple-style Navigation Bar -->
+    <nav class="apple-nav">
+        <div class="nav-content">
+            <a href="http://localhost:5173/" class="logo" style="display: flex; align-items: center; text-decoration: none;">
+                <div style="background-color: #7c3aed; padding: 6px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg>
+                </div>
+                Predu
+            </a>
+            <div class="nav-links">
+                <a href="#" class="active">Performance</a>
+                <a href="#">Analytics</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero animate-fade-in-up">
+        <div class="hero-content">
+            <h1>Predictive Intelligence.</h1>
+            <p>Enter your metrics. Discover your potential.</p>
+        </div>
+    </section>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <form action="predict" method="POST" id="predictionForm" class="form-layout">
+            
+            <!-- Cards Container (Scrollable horizontally on smaller screens) -->
+            <div class="cards-wrapper">
+                
+                <!-- Column 1: Academic Metrics -->
+                <div class="glass-card animate-fade-in-up delay-1">
+                    <div class="card-header">
+                        <div class="icon-box academic-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </div>
+                        <h2>Academic Metrics</h2>
+                    </div>
+                    
+                    <div class="card-scroll-area">
+                        <div class="input-group">
+                            <label>Student Name</label>
+                            <input type="text" name="studentName" required placeholder="Full Name">
+                        </div>
+                        <div class="input-group">
+                            <label>Study Hours per Day <span class="badge">0-24</span></label>
+                            <input type="number" name="studyHours" step="0.1" min="0" max="24" required placeholder="e.g. 4.5">
+                        </div>
+                        <div class="input-group">
+                            <label>Attendance <span class="badge">%</span></label>
+                            <input type="number" name="attendance" step="0.1" min="0" max="100" required placeholder="e.g. 85">
+                        </div>
+                        <div class="input-group">
+                            <label>Past Performance</label>
+                            <div class="select-wrapper">
+                                <select name="pastPerformance">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Extracurricular</label>
+                            <div class="select-wrapper">
+                                <select name="extracurricular">
+                                    <option value="None">None</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Sleep Hours <span class="badge">Nightly</span></label>
+                            <input type="number" name="sleepHours" step="0.1" min="0" max="24" required placeholder="e.g. 8">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Study Habits -->
+                <div class="glass-card animate-fade-in-up delay-2">
+                    <div class="card-header">
+                        <div class="icon-box habits-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <h2>Study Habits</h2>
+                    </div>
+                    
+                    <div class="card-scroll-area">
+                        <div class="input-group">
+                            <label>Environment</label>
+                            <div class="select-wrapper">
+                                <select name="studyEnvironment">
+                                    <option value="Quiet">Quiet</option>
+                                    <option value="Moderate Noise">Moderate Noise</option>
+                                    <option value="Noisy">Noisy</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Preferred Method</label>
+                            <div class="select-wrapper">
+                                <select name="preferredMethod">
+                                    <option value="Visual">Visual</option>
+                                    <option value="Reading/Writing">Reading/Writing</option>
+                                    <option value="Audio">Audio</option>
+                                    <option value="Practice">Practice</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Class Participation</label>
+                            <div class="select-wrapper">
+                                <select name="classParticipation">
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Group Study Frequency</label>
+                            <div class="select-wrapper">
+                                <select name="groupStudyFrequency">
+                                    <option value="Often">Often</option>
+                                    <option value="Sometimes">Sometimes</option>
+                                    <option value="Rarely">Rarely</option>
+                                    <option value="Never">Never</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Tech Usage <span class="badge">Study</span></label>
+                            <div class="select-wrapper">
+                                <select name="techUsage">
+                                    <option value=">4 hours">> 4 hours</option>
+                                    <option value="2-4 hours">2 - 4 hours</option>
+                                    <option value="<2 hours">< 2 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Lifestyle Factors -->
+                <div class="glass-card animate-fade-in-up delay-3">
+                    <div class="card-header">
+                        <div class="icon-box lifestyle-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                        </div>
+                        <h2>Lifestyle Factors</h2>
+                    </div>
+
+                    <div class="card-scroll-area">
+                        <div class="input-group">
+                            <label>Social Media</label>
+                            <div class="select-wrapper">
+                                <select name="socialMediaUsage">
+                                    <option value=">4 hours">> 4 hours</option>
+                                    <option value="2-4 hours">2 - 4 hours</option>
+                                    <option value="<2 hours">< 2 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Stress Level</label>
+                            <div class="select-wrapper">
+                                <select name="stressLevel">
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Physical Activity</label>
+                            <div class="select-wrapper">
+                                <select name="physicalActivity">
+                                    <option value="High">High</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Light">Light</option>
+                                    <option value="None">None</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Nutrition Habits</label>
+                            <div class="select-wrapper">
+                                <select name="nutritionHabits">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Fair">Fair</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Bottom Action Bar -->
+            <div class="action-bar animate-fade-in-up delay-4">
+                <div class="action-info">
+                    <h3>Ready for Analysis?</h3>
+                    <p>Ensure all 14 parameters are filled accurately.</p>
+                </div>
+                <button type="submit" class="btn-apple-primary">
+                    Generate Prediction
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+            
+        </form>
+    </div>
+</body>
+</html>
